@@ -1,3 +1,4 @@
+# Function to calculate the total cost of items in a cart
 def cart_total(items, coupon=None):
     """items: list of (price, quantity). Coupon SAVE10 takes 10% off."""
     total = 0.0
@@ -11,7 +12,7 @@ def cart_total(items, coupon=None):
         raise ValueError("unknown coupon")
     return round(total, 2)
 
-
+# Function to calculate shipping fee based on total and express option
 def shipping_fee(total, express=False):
     if total >= 50 and not express:
         return 0
