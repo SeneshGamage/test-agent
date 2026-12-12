@@ -1,0 +1,35 @@
+name: Test-writing agent
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  generate:
+    # Pull requests from forks cannot read the API key, so skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: docker build -t test-sandbox .
+      - name: Write tests for changed Python files
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only --diff-filter=AM "$BASE"...HEAD -- '*.py' > changed.txt
+          while read -r file; do
+            name=$(basename "$file")
+            case "$name" in agent.py|test_*) continue ;; esac
+            python agent.py "$file" --docker || echo "::warning::No tests for $file"
+          done < changed.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: generated-tests
+          path: generated_tests/
+          if-no-files-found: ignore
