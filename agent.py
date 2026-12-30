@@ -72,7 +72,7 @@ def run_tests(module, tests, existing=None, docker=False):
             percent = data["totals"]["percent_covered"]
             for info in data["files"].values():
                 missing = info["missing_lines"]
-        return result.returncode == 0, percent, missing, result.stdout[-4000:]
+                return result.returncode == 0, percent, missing, (result.stdout + result.stderr)[-4000:]
 
 
 def main():
