@@ -72,7 +72,7 @@ def run_tests(module, tests, existing=None, docker=False):
             percent = data["totals"]["percent_covered"]
             for info in data["files"].values():
                 missing = info["missing_lines"]
-        return result.returncode == 0, percent, missing, result.stdout[-4000:]
+                return result.returncode == 0, percent, missing, (result.stdout + result.stderr)[-4000:]
 
 
 def main():
@@ -120,7 +120,9 @@ def main():
                 best = (percent, code)
 
         history.append({"round": round_no, "passed": passed, "coverage": round(percent, 1)})
-        print(history[-1])
+        print(history[-1]) 
+        if not passed:
+            print(feedback[-1500:])
         if best and best[0] >= args.target:
             break
         # Keep only the task and the latest attempt, to fit free-tier token limits.

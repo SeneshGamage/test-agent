@@ -37,7 +37,7 @@ On pull requests from branches in this repository, the workflow runs the agent o
 ## Results
 | Module | Coverage before | Coverage after | Rounds | Notes |
 |---|---|---|---|---|
-| examples/shop.py | TBD | TBD | TBD | TBD |
+| examples/shop.py | 0% | 100% | 2 | Round 1 had a failing run; fixed on round 2. 1,412 input / 1,719 output tokens. |
 
 ## Next steps
 - Evaluate on more modules
