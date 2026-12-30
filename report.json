@@ -1,28 +1,18 @@
 {
   "baseline": 0.0,
-  "final": null,
+  "final": 97.4,
   "rounds": [
     {
       "round": 1,
       "passed": false,
-      "coverage": 0.0
+      "coverage": 92.3
     },
     {
       "round": 2,
-      "passed": false,
-      "coverage": 0.0
-    },
-    {
-      "round": 3,
-      "passed": false,
-      "coverage": 0.0
-    },
-    {
-      "round": 4,
-      "passed": false,
-      "coverage": 0.0
+      "passed": true,
+      "coverage": 97.4
     }
   ],
-  "input_tokens": 11437,
-  "output_tokens": 12146
+  "input_tokens": 6048,
+  "output_tokens": 5960
 }
